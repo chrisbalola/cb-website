@@ -164,11 +164,11 @@
   --surface-muted: oklch(0.85 0 0);
   --surface-muted-25: oklch(0.85 0 0 / 0.25);
 
-  /* Paper (dark): warm charcoal, so the brand cards keep their own colours */
-  --paper: oklch(0.2 0.008 70);
-  --paper-card: oklch(0.25 0.01 70);
-  --paper-line: oklch(0.45 0.02 75);
-  --paper-muted: oklch(0.76 0.02 80);
+  /* Paper (dark): a felt desk mat, lit in the middle; see .paper-surface */
+  --paper: oklch(0.284 0.014 96);
+  --paper-card: oklch(0.276 0.016 59);
+  --paper-line: oklch(0.93 0.03 75 / 0.24);
+  --paper-muted: oklch(0.771 0.024 78);
 }
 
 @layer base {
@@ -179,6 +179,29 @@
     @apply bg-background text-foreground;
     font-family: var(--font-manrope), sans-serif;
   }
+}
+
+/* Home page surface: flat paper in light; in dark, a felt mat lit in the middle with a fine grain over it */
+.paper-surface {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+}
+
+.dark .paper-surface {
+  background-image: radial-gradient(ellipse 80% 65% at 50% 32%, oklch(0.336 0.019 95) 0%, var(--paper) 55%, oklch(0.223 0.01 89) 100%);
+}
+
+.dark .paper-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('/textures/grain.svg');
+  background-size: 240px 240px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 /* Utility to apply a subtle muted surface border and background using CSS variables */
