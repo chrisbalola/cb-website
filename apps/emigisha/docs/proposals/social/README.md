@@ -10,6 +10,10 @@ open apps/emigisha/docs/proposals/social/03-showcase.html
 
 Each page shows its four banners. Add `?p=x`, `?p=linkedin`, `?p=facebook` or `?p=youtube` to see one at full size. The pages need internet access for their fonts.
 
+## Decision (29 Nov 2026)
+
+C, Showcase (`03-showcase.html`), on every platform. The files to upload are `png/03-showcase-*.png`.
+
 ## Files
 
 Upload-ready PNGs are in `png/`, named `<direction>-<platform>.png`.
