@@ -6,8 +6,6 @@ import { Product, products } from '../products';
 import { ProductArt } from './product-art';
 import { ProductArtStage } from './product-art-stage';
 
-const TRAITS = ['mobileMoney', 'slowNetworks', 'anyPhone', 'localLanguages'] as const;
-
 const tileClassName =
   'relative flex flex-col overflow-hidden rounded-[26px] border bg-card p-6 text-left shadow-[0_1px_2px_rgba(14,42,71,0.06),0_12px_32px_-12px_rgba(14,42,71,0.18)] min-[860px]:rounded-[32px] min-[860px]:p-7';
 
@@ -68,26 +66,6 @@ function ProductTile({ product, featured }: { product: Product; featured: boolea
   );
 }
 
-function EveryoneTile() {
-  const t = useTranslations('home.products.everyone');
-
-  return (
-    <div className="flex flex-col gap-6 rounded-[26px] bg-accent p-6 text-navy min-[640px]:col-span-2 min-[860px]:col-span-12 min-[860px]:flex-row min-[860px]:items-end min-[860px]:justify-between min-[860px]:rounded-[32px] min-[860px]:p-7">
-      <div>
-        <h3 className="max-w-[13ch] font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-semibold tracking-[-0.035em]">{t('title')}</h3>
-        <p className="mt-3 max-w-[22rem] text-[#3d3015]">{t('body')}</p>
-      </div>
-      <ul className="flex flex-wrap gap-2 min-[860px]:justify-end">
-        {TRAITS.map((trait) => (
-          <li key={trait} className="rounded-full bg-navy/10 px-[0.85rem] py-[0.4rem] text-sm font-medium">
-            {t(`traits.${trait}`)}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export function ProductsSection() {
   const t = useTranslations('home.products');
 
@@ -101,11 +79,10 @@ export function ProductsSection() {
           </div>
           <p className="max-w-[30rem] text-muted-foreground min-[640px]:justify-self-end">{t('intro')}</p>
         </div>
-        <div className="grid gap-4 min-[640px]:grid-cols-2 min-[860px]:grid-cols-12 min-[860px]:grid-rows-[repeat(2,minmax(300px,auto))_auto]">
+        <div className="grid gap-4 min-[640px]:grid-cols-2 min-[860px]:grid-cols-12 min-[860px]:grid-rows-[repeat(2,minmax(300px,auto))]">
           {products.map((product, index) => (
             <ProductTile key={product.key} product={product} featured={index === 0} />
           ))}
-          <EveryoneTile />
         </div>
       </div>
     </section>

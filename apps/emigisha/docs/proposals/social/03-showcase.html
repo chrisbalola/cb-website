@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigisha banners · C Showcase</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  /* The app icons carry the banner. Names come second, the company line third. Nothing else. */
+  .field { position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 120% at 68% 50%, #133659 0%, #0e2a47 45%, #0a1f37 100%); }
+  .copy { position: absolute; color: #fff; }
+  .copy.center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .apps { position: absolute; display: flex; align-items: flex-start; }
+  .app { display: flex; flex-direction: column; align-items: center; }
+  .app .tile { box-shadow: 0 24px 48px -18px rgba(0,0,0,.6); }
+  .app .name { font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; color: #fff; white-space: nowrap; }
+  .app .soon { color: var(--on-navy-soft); white-space: nowrap; line-height: 1.2; }
+</style>
+</head>
+<body>
+<script src="assets/shared.js"></script>
+<script>
+const L = {
+  x: {
+    copy: { x: 90, y: 150, logo: 26, gap: 22, size: 34, lines: 3 },
+    apps: { right: 96, top: 128, tile: 156, gap: 64, name: 27, soon: 15 },
+  },
+  linkedin: {
+    copy: { x: 214, y: 50, logo: 19, gap: 13, size: 18, lines: 2 },
+    apps: { right: 50, top: 28, tile: 92, gap: 46, name: 16, soon: 10.5 },
+  },
+  facebook: {
+    copy: { x: 136, y: 24, w: 548, logo: 17, gap: 10, size: 15, lines: 2, center: true },
+    apps: { left: 136, w: 548, top: 112, tile: 104, gap: 56, name: 18, soon: 11 },
+  },
+  youtube: {
+    copy: { x: 530, y: 650, logo: 36, gap: 28, size: 44, lines: 3 },
+    apps: { right: 530, top: 580, tile: 200, gap: 84, name: 34, soon: 19 },
+  },
+};
+
+boot((key) => {
+  const l = L[key];
+  const c = l.copy;
+  const a = l.apps;
+
+  const app = (p) => `<div class="app">
+      ${tile(p.key, a.tile)}
+      <p class="name" style="font-size:${a.name}px;margin-top:${a.tile * 0.14}px">${p.name}</p>
+      ${p.status === 'soon' ? `<p class="soon" style="font-size:${a.soon}px;margin-top:${a.soon * 0.4}px">Coming soon</p>` : ''}
+    </div>`;
+
+  const pos = a.left !== undefined ? `left:${a.left}px;width:${a.w}px;justify-content:center;` : `right:${a.right}px;`;
+
+  return `
+    <div class="field"></div>
+    <div class="copy ${c.center ? 'center' : ''}" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}">
+      ${logo(c.logo)}<div style="margin-top:${c.gap}px">${tagline(c.size, { lines: c.lines })}</div>
+    </div>
+    <div class="apps" style="${pos}top:${a.top}px;gap:${a.gap}px">${PRODUCTS.map(app).join('')}</div>`;
+});
+</script>
+</body>
+</html>
