@@ -27,7 +27,7 @@ export function DeckHeader() {
           <p className="text-[0.9375rem] text-paper-muted">{t('header.lede')}</p>
         </div>
       </div>
-      <nav aria-label={t('nav.label')} className="flex items-center gap-6 text-[0.9375rem] font-semibold text-paper-muted">
+      <nav aria-label={t('nav.label')} className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem] font-semibold text-paper-muted">
         {elsewhere.map((link) => (
           <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={navLinkClassName}>
             {link.label}
