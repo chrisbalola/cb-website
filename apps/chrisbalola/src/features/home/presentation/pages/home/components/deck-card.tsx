@@ -5,12 +5,14 @@ import { cn } from '@/shared/presentation/utils/shadcn';
 const cardClassName =
   'relative flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-2xl px-[1.875rem] py-7 lg:aspect-[7/4.6] lg:min-h-0';
 
-const raisedClassName =
-  'shadow-[0_1px_2px_rgba(60,40,20,0.08),0_22px_50px_-16px_rgba(60,40,20,0.3)] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 hover:-rotate-[0.5deg] hover:shadow-[0_1px_2px_rgba(60,40,20,0.08),0_34px_64px_-18px_rgba(60,40,20,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+const raisedClassName = 'shadow-[0_1px_2px_rgba(60,40,20,0.08),0_22px_50px_-16px_rgba(60,40,20,0.3)]';
+
+const linkedClassName =
+  'transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 hover:-rotate-[0.5deg] hover:shadow-[0_1px_2px_rgba(60,40,20,0.08),0_34px_64px_-18px_rgba(60,40,20,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 const dashedClassName = 'border-[1.5px] border-dashed border-paper-line text-paper-muted';
 
-/** A calling card: raised and linked when it has a destination, dashed when the venture is still forming */
+/** A calling card: raised, and lifting on hover only when it links somewhere; dashed when the venture is still forming */
 export function DeckCard({
   href,
   dashed = false,
@@ -31,7 +33,7 @@ export function DeckCard({
   }
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cn(cardClassName, raisedClassName, className)}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cn(cardClassName, raisedClassName, linkedClassName, className)}>
       {children}
     </a>
   );
