@@ -15,7 +15,7 @@ export function HomePage() {
       <PersonJsonLd />
       <main className="mx-auto flex w-full max-w-[77.5rem] flex-col gap-16 px-5 pt-14 pb-20 sm:px-12">
         <DeckHeader />
-        <DeckSection id="products" title={t('products.title')} count={String(products.length)} gridClassName="md:grid-cols-2 xl:grid-cols-4">
+        <DeckSection id="products" title={t('products.title')} count={String(products.length)} gridClassName="md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <ProductCard key={product.key} product={product} />
           ))}

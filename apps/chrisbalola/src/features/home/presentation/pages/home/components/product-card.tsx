@@ -82,7 +82,7 @@ export function ProductCard({ product }: { product: Product }) {
         <ProductStatus product={product} tone={tone} />
       </span>
       <span className="flex flex-col gap-2">
-        <span className={cn(deckTitleClassName, 'xl:text-4xl')}>{t(`${product.key}.name`)}</span>
+        <span className={deckTitleClassName}>{t(`${product.key}.name`)}</span>
         <span className={cn('max-w-[34ch] text-[0.9375rem] leading-normal', tone.body)}>{t(`${product.key}.description`)}</span>
       </span>
       {product.href && <DeckCardLink href={product.href} className={tone.meta} />}
