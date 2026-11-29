@@ -42,6 +42,10 @@
   --color-text-50: var(--text-50);
   --color-bg-fill: var(--bg-fill);
   --color-text-primary: var(--brand-text-primary);
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-paper-line: var(--paper-line);
+  --color-paper-muted: var(--paper-muted);
 }
 
 :root {
@@ -99,6 +103,12 @@
   /* Surface muted */
   --surface-muted: oklch(0.8 0 0);
   --surface-muted-25: oklch(0.8 0 0 / 0.25);
+
+  /* Paper: the warm surface the home page cards sit on */
+  --paper: oklch(0.925 0.014 80);
+  --paper-card: oklch(0.995 0.004 85);
+  --paper-line: oklch(0.75 0.025 80);
+  --paper-muted: oklch(0.45 0.02 75);
 }
 
 .dark {
@@ -153,6 +163,12 @@
   /* Surface muted (dark) */
   --surface-muted: oklch(0.85 0 0);
   --surface-muted-25: oklch(0.85 0 0 / 0.25);
+
+  /* Paper (dark): warm charcoal, so the brand cards keep their own colours */
+  --paper: oklch(0.2 0.008 70);
+  --paper-card: oklch(0.25 0.01 70);
+  --paper-line: oklch(0.45 0.02 75);
+  --paper-muted: oklch(0.76 0.02 80);
 }
 
 @layer base {

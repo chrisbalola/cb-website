@@ -1,17 +1,58 @@
 {
-  "letterhead": {
+  "header": {
     "photoAlt": "Christian Balola",
-    "wordmark": "Chris Balola"
-  },
-  "letter": {
-    "lede": "I build products, then companies.",
-    "roles": "Entrepreneur first. Lead software engineer by trade. Scholar by habit.",
-    "product": "The first product is <meneja>Meneja</meneja>, an app that helps people and organizations manage their money and their business. The next ones are on the way.",
-    "elsewhere": "I write about building on my <blog>blog</blog>. Say hello on <x>X</x> or <linkedin>LinkedIn</linkedin>, or <email>email me</email>.",
-    "signature": "Christian"
-  },
-  "footer": {
     "name": "Christian Balola",
-    "domain": "chrisbalola.com"
+    "lede": "I build products, then companies. These are the cards so far."
+  },
+  "nav": {
+    "label": "Elsewhere",
+    "writing": "Writing",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "email": "Email"
+  },
+  "products": {
+    "title": "Products",
+    "status": {
+      "live": "Live",
+      "building": "Coming soon"
+    },
+    "items": {
+      "meneja": {
+        "name": "Meneja",
+        "description": "Track money for yourself, your household or your business, online or offline."
+      },
+      "talatala": {
+        "name": "Talatala",
+        "description": "Professional photos from your selfies. Pay by mobile money or card."
+      },
+      "styleddoc": {
+        "name": "StyledDoc",
+        "description": "Turn plain documents into well-designed PDFs."
+      },
+      "prettycv": {
+        "name": "PrettyCV",
+        "description": "Chat your way to a polished CV that passes the filters. Pay once."
+      }
+    }
+  },
+  "companies": {
+    "title": "Companies",
+    "count": "{founded} + {forming} forming",
+    "forming": "Forming",
+    "items": {
+      "emigisha": {
+        "name": "Emigisha",
+        "legalName": "Emigisha, LLC",
+        "founded": "2026",
+        "description": "Software that gives back. The company behind Meneja, Talatala, StyledDoc and PrettyCV."
+      },
+      "agribusiness": {
+        "name": "Agribusiness"
+      },
+      "realEstate": {
+        "name": "Real estate"
+      }
+    }
   }
 }
