@@ -18,9 +18,9 @@ type ProductTone = {
 /** Each card wears its product's own colours, in light and dark */
 const PRODUCT_TONES: Record<ProductKey, ProductTone> = {
   meneja: {
-    card: 'bg-paper-card text-foreground',
-    body: 'text-paper-muted',
-    meta: 'text-paper-muted',
+    card: 'bg-[#201c18] text-[#f7f1e6]',
+    body: 'text-[#cfc7ba]',
+    meta: 'text-[#b3aa9c]',
     dot: 'bg-accent',
     band: 'bg-accent',
   },
