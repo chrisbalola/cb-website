@@ -39,16 +39,6 @@
       "stockAmount": "−6,800",
       "rent": "Rent",
       "rentAmount": "−15,000"
-    },
-    "everyone": {
-      "title": "Made for everyone, everywhere.",
-      "body": "Most software assumes fast internet, a new phone and a credit card. Ours doesn't.",
-      "traits": {
-        "mobileMoney": "Mobile money",
-        "slowNetworks": "Slow networks",
-        "anyPhone": "Any phone",
-        "localLanguages": "Local languages"
-      }
     }
   },
   "principles": {
