@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/shared/presentation/utils/shadcn';
 
-const cardClassName = 'relative flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-2xl px-[1.875rem] py-7';
+const cardClassName = 'relative flex min-h-64 flex-col gap-8 overflow-hidden rounded-2xl px-6 py-6 sm:px-[1.875rem] sm:py-7';
 
 /** In dark the shadow cannot separate a dark card from the felt, so a faint light edge does */
 const raisedClassName =
@@ -52,7 +52,7 @@ function hostOf(href: string) {
 /** The card's destination as a short host name, such as about.meneja.app */
 export function DeckCardLink({ href, className }: { href: string; className?: string }) {
   return (
-    <span className={cn('flex items-center gap-1 text-[0.8125rem]', className)}>
+    <span className={cn('mt-auto flex items-center gap-1 text-[0.8125rem]', className)}>
       {hostOf(href)}
       <ArrowUpRight aria-hidden className="size-3.5" />
     </span>
@@ -61,4 +61,4 @@ export function DeckCardLink({ href, className }: { href: string; className?: st
 
 export const deckLabelClassName = 'text-xs font-bold tracking-[0.12em] uppercase';
 
-export const deckTitleClassName = 'text-[2.75rem] leading-none font-extrabold tracking-[-0.04em]';
+export const deckTitleClassName = 'text-[2.25rem] leading-none sm:text-[2.75rem] font-extrabold tracking-[-0.04em]';

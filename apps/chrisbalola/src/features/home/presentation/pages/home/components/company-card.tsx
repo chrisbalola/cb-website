@@ -28,7 +28,7 @@ function FormingCard({ company }: { company: Company }) {
   return (
     <DeckCard dashed>
       <span className={deckLabelClassName}>{t('forming')}</span>
-      <span className={cn(deckTitleClassName, 'text-[2.375rem]')}>{t(`items.${company.key}.name`)}</span>
+      <span className={cn(deckTitleClassName, 'text-[1.875rem] sm:text-[2.375rem]')}>{t(`items.${company.key}.name`)}</span>
     </DeckCard>
   );
 }
