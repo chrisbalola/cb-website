@@ -30,11 +30,11 @@ export type Company = {
 
 const { links } = clientConfig;
 
+/** PrettyCV is left out until it launches; adding it back is one entry here (its copy and colours are kept) */
 export const products: Product[] = [
   { key: 'meneja', status: 'live', icon: menejaIcon, href: links.meneja },
   { key: 'talatala', status: 'live', icon: talatalaIcon, href: links.talatala },
   { key: 'styleddoc', status: 'building', icon: styleddocIcon, href: links.styleddoc },
-  { key: 'prettycv', status: 'building', href: links.prettycv || undefined },
 ];
 
 export const companies: Company[] = [
