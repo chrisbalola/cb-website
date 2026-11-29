@@ -1,12 +1,11 @@
 # Emigisha: social banners
 
-Four directions for the cover images on LinkedIn, X, Facebook and YouTube. Each one leads with the products (Meneja, Talatala, StyledDoc) and uses the chosen tagline, "Software made simple. Priced fair. Here to help you succeed." (see `docs/product/TAGLINES.md`).
+Three directions for the cover images on LinkedIn, X, Facebook and YouTube. Each one leads with the products (Meneja, Talatala, StyledDoc) and uses the chosen tagline, "Software made simple. Priced fair. Here to help you succeed." (see `docs/product/TAGLINES.md`).
 
 ```
-open apps/emigisha/docs/proposals/social/01-sunrise.html
-open apps/emigisha/docs/proposals/social/02-bento.html
-open apps/emigisha/docs/proposals/social/03-orbit.html
-open apps/emigisha/docs/proposals/social/04-daylight.html
+open apps/emigisha/docs/proposals/social/01-bento.html
+open apps/emigisha/docs/proposals/social/02-orbit.html
+open apps/emigisha/docs/proposals/social/03-showcase.html
 ```
 
 Each page shows its four banners. Add `?p=x`, `?p=linkedin`, `?p=facebook` or `?p=youtube` to see one at full size. The pages need internet access for their fonts.
@@ -28,39 +27,35 @@ To regenerate after a change, run this from `apps/emigisha`. It uses the install
 
 ```
 node docs/proposals/social/render.mjs            # all directions
-node docs/proposals/social/render.mjs 03-orbit   # one direction
+node docs/proposals/social/render.mjs 02-orbit   # one direction
 ```
 
-The product marks in `assets/` come from each product's repo. The product drawings are the ones from the site's product tiles.
+The product icons in `assets/` come from each product's repo. Meneja's is its launcher icon, the amber mark on its brand dark `#201C18`.
 
-## A: Sunrise
+## A: Bento
 
-`01-sunrise.html`
+`01-bento.html`
 
-![Sunrise](png/01-sunrise-x.png)
+![Bento](png/01-bento-x.png)
 
-The website hero as a banner: the night sky, the gold glow and the horizon arc, with the three product drawings (Meneja's phone, Talatala's portraits, StyledDoc's pages) standing on the horizon. Closest to emigisha.com.
+One white card per product with its app icon, status and one line on what it does. The most informative of the three, and the easiest to read at LinkedIn's small size.
 
-## B: Bento
+## B: Orbit
 
-`02-bento.html`
+`02-orbit.html`
 
-![Bento](png/02-bento-x.png)
-
-One white card per product with its app icon, status and one line on what it does. The most informative of the four, and the easiest to read at LinkedIn's small size.
-
-## C: Orbit
-
-`03-orbit.html`
-
-![Orbit](png/03-orbit-x.png)
+![Orbit](png/02-orbit-x.png)
 
 The Emigisha symbol at the centre, with each product on its own ring. It says "one company, several products" without words, and a new product becomes a new ring.
 
-## D: Daylight
+## C: Showcase
 
-`04-daylight.html`
+`03-showcase.html`
 
-![Daylight](png/04-daylight-x.png)
+![Showcase](png/03-showcase-x.png)
 
-The light version: navy type on the site's light grey, product cards with their drawings, and soft sunlight from the top right. It stands out in dark-mode feeds, where the navy directions blend in.
+The app icons, large, with their names under them. The logo and tagline sit smaller to the side. No illustrations, no descriptions, no decoration.
+
+## Removed
+
+Sunrise (product drawings on the night sky) and Daylight (light background with drawings), on 29 Nov 2026: too busy.

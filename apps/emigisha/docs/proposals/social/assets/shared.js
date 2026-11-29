@@ -53,9 +53,8 @@ function chip(status, fontSize, onNavy = false) {
   return `<span class="chip ${status} ${onNavy ? 'on-navy' : ''}" style="font-size:${fontSize}px;padding:${pad}">${STATUS_LABEL[status]}</span>`;
 }
 
-function tagline(fontSize, { goldLast = true, goldDot = false, lines = 3 } = {}) {
-  const end = goldDot ? 'succeed<b style="color:var(--gold)">.</b>' : 'succeed.';
-  const last = `<span class="${goldLast ? 'gold' : ''}">Here to help you ${end}</span>`;
+function tagline(fontSize, { lines = 3 } = {}) {
+  const last = `<span class="gold">Here to help you succeed.</span>`;
   const body = lines === 2
     ? `<span>Software made simple. Priced fair.</span>${last}`
     : `<span>Software made simple.</span><span>Priced fair.</span>${last}`;
@@ -64,40 +63,6 @@ function tagline(fontSize, { goldLast = true, goldDot = false, lines = 3 } = {})
 
 function logo(height, variant = 'reverse') {
   return `<img src="assets/emigisha-logo-${variant}.svg" alt="Emigisha" style="height:${height}px;display:block">`;
-}
-
-const BARS = [40, 62, 48, 80, 55, 92, 35];
-
-function drawMeneja(onLight = false) {
-  return `<div class="draw-meneja ${onLight ? 'on-light' : ''}"><div class="screen">
-    <p class="period">This month</p>
-    <p class="bal">48,250 <small>KES</small></p>
-    <div class="bars">${BARS.map((b, i) => `<span class="${i === 5 ? 'hi' : ''}" style="height:${b}%"></span>`).join('')}</div>
-    <div class="row"><span class="lab"><span class="ic">↓</span>Shop sales</span><b class="in">+12,400</b></div>
-    <div class="row"><span class="lab"><span class="ic">↑</span>Stock</span><b>−6,800</b></div>
-    <div class="row"><span class="lab"><span class="ic">↑</span>Rent</span><b>−15,000</b></div>
-  </div></div>`;
-}
-
-function drawTalatala() {
-  return `<div class="draw-talatala"><span class="portrait a"></span><span class="portrait b"></span><span class="portrait c"></span></div>`;
-}
-
-function drawStyledDoc() {
-  const lines = ['60%', '100%', '100%', '80%', '100%', '50%', '100%', '70%'];
-  const styled = (cls) => `<div class="styled ${cls}"><div class="head"><i></i></div><div class="body"><span class="t"></span><span></span><span style="width:85%"></span><span></span><span style="width:60%"></span></div></div>`;
-  return `<div class="draw-styleddoc">
-    <div class="plain">${lines.map((w) => `<span style="width:${w}"></span>`).join('')}</div>
-    <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#0E2A47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    <div class="styled-stack">${styled('front')}${styled('back')}</div>
-  </div>`;
-}
-
-const DRAW = { meneja: drawMeneja, talatala: drawTalatala, styleddoc: drawStyledDoc };
-
-/* Place a box inside the safe area: fractions or pixels relative to it */
-function inSafe(spec, css) {
-  return `left:${spec.safe.x}px;top:${spec.safe.y}px;width:${spec.safe.w}px;height:${spec.safe.h}px;${css || ''}`;
 }
 
 function boot(render) {
