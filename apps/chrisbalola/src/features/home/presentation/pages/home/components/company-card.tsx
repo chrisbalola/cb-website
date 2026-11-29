@@ -15,7 +15,7 @@ function EmigishaCard({ company }: { company: Company }) {
       </span>
       <span className="flex flex-col gap-2">
         <span className={cn(deckTitleClassName, 'text-[#f2b33d]')}>{t('name')}</span>
-        <span className="max-w-[34ch] text-[0.9375rem] leading-normal text-[#dce3ea]">{t('description')}</span>
+        <span className="max-w-[34ch] text-sm leading-normal text-[#dce3ea]">{t('description')}</span>
       </span>
       {company.href && <DeckCardLink href={company.href} className="text-[#c9d3de]" />}
     </DeckCard>

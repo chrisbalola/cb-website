@@ -83,7 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
       </span>
       <span className="flex flex-col gap-2">
         <span className={deckTitleClassName}>{t(`${product.key}.name`)}</span>
-        <span className={cn('max-w-[34ch] text-[0.9375rem] leading-normal', tone.body)}>{t(`${product.key}.description`)}</span>
+        <span className={cn('max-w-[34ch] text-sm leading-normal', tone.body)}>{t(`${product.key}.description`)}</span>
       </span>
       {product.href && <DeckCardLink href={product.href} className={tone.meta} />}
       <span aria-hidden className={cn('absolute inset-x-0 bottom-0 h-1.5', tone.band)} />
