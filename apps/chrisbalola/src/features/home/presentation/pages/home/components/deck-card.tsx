@@ -2,7 +2,8 @@ import { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/shared/presentation/utils/shadcn';
 
-const cardClassName = 'relative flex min-h-64 flex-col gap-8 overflow-hidden rounded-2xl px-6 py-6 sm:px-[1.875rem] sm:py-7';
+const cardClassName =
+  'relative flex min-h-64 flex-col gap-6 overflow-hidden rounded-2xl px-6 py-6 sm:px-[1.875rem] sm:py-7 xl:aspect-[7/5] xl:min-h-0';
 
 /** In dark the shadow cannot separate a dark card from the felt, so a faint light edge does */
 const raisedClassName =
