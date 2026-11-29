@@ -9,6 +9,11 @@ export const clientConfig = {
     x: process.env.NEXT_PUBLIC_SOCIAL_X ?? 'https://x.com/chrisbalola',
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'hello@chrisbalola.com',
     meneja: process.env.NEXT_PUBLIC_LINK_MENEJA ?? 'https://about.meneja.app',
+    talatala: process.env.NEXT_PUBLIC_LINK_TALATALA ?? 'https://talatala.app',
+    styleddoc: process.env.NEXT_PUBLIC_LINK_STYLEDDOC ?? 'https://styleddoc.app',
+    /** The card stays unlinked until this is set */
+    prettycv: process.env.NEXT_PUBLIC_LINK_PRETTYCV ?? '',
+    emigisha: process.env.NEXT_PUBLIC_LINK_EMIGISHA ?? 'https://emigisha.com',
   },
 
   /** Cloudflare Web Analytics beacon token */
