@@ -45,7 +45,7 @@ body.single { background: transparent; }
 /* Product icon tiles */
 .tile { position: relative; display: grid; place-items: center; border-radius: 23%; flex-shrink: 0; overflow: hidden; }
 .tile img { display: block; }
-/* Meneja's launcher icon: amber mark on its brand dark #201C18, full bleed */
+/* Meneja's avatar from its logo pack: amber mark on its brand dark #201C18, full bleed */
 .tile.meneja { background: #201c18; }
 .tile.meneja img { width: 100%; height: 100%; }
 .tile.talatala { background: #1b1714; }

@@ -34,7 +34,7 @@ node docs/proposals/social/render.mjs            # all directions
 node docs/proposals/social/render.mjs 02-orbit   # one direction
 ```
 
-The product icons in `assets/` come from each product's repo. Meneja's is its launcher icon, the amber mark on its brand dark `#201C18`.
+The product icons in `assets/` come from each product's repo. Meneja's is the avatar from its logo pack (`meneja/docs/brand/logo/`), the amber mark on its brand dark `#201C18`.
 
 ## A: Bento
 
