@@ -37,11 +37,20 @@ export function DeckCard({
   );
 }
 
+/** Host name of a link from env config; a value without a scheme is shown as given instead of failing the page */
+function hostOf(href: string) {
+  try {
+    return new URL(href).host;
+  } catch {
+    return href.replace(/^[a-z]+:\/\//i, '').split('/')[0];
+  }
+}
+
 /** The card's destination as a short host name, such as about.meneja.app */
 export function DeckCardLink({ href, className }: { href: string; className?: string }) {
   return (
     <span className={cn('flex items-center gap-1 text-[0.8125rem]', className)}>
-      {new URL(href).host}
+      {hostOf(href)}
       <ArrowUpRight aria-hidden className="size-3.5" />
     </span>
   );
