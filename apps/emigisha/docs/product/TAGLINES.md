@@ -1,6 +1,10 @@
 # Tagline options
 
-Candidates for a short line that says what Emigisha is. The site currently uses "Software that gives back." (see `ABOUT.md`). Nothing below is chosen yet.
+Candidates for a short line that says what Emigisha is. The site currently uses "Software that gives back." (see `ABOUT.md`).
+
+## Decision (29 Nov 2026)
+
+"Software made simple. Priced fair. Here to help you succeed." The site's hero line is unchanged for now.
 
 ## Literal
 

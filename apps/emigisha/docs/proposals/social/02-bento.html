@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigisha banners · B Bento</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  .field { position: absolute; inset: 0; z-index: -3; background: linear-gradient(120deg, #0b2440 0%, #0e2a47 55%, #12345a 100%); }
+  .corner { position: absolute; z-index: -2; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(242,179,61,.15), transparent 62%); }
+  .grid-lines { position: absolute; inset: 0; z-index: -2; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); }
+  .copy { position: absolute; color: #fff; }
+  .copy.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cards { position: absolute; display: flex; }
+  .card { background: #fff; display: flex; flex-direction: column; box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .card .name { font-family: 'Outfit', sans-serif; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--navy); }
+  .card .desc { color: var(--muted-fg); line-height: 1.4; }
+</style>
+</head>
+<body>
+<script src="assets/shared.js"></script>
+<script>
+const L = {
+  x: {
+    copy: { x: 90, y: 100, logo: 32, gap: 26, size: 46, lines: 3 },
+    cards: { right: 70, top: 132, w: 238, h: 236, gap: 18, pad: 24, radius: 22, tile: 58, chip: 12, name: 27, desc: 15, text: 'line' },
+    corner: { x: 1380, y: 40, d: 1100 }, grid: 50,
+  },
+  linkedin: {
+    copy: { x: 214, y: 32, logo: 22, gap: 16, size: 24, lines: 2 },
+    cards: { right: 36, top: 26, w: 140, h: 139, gap: 10, pad: 14, radius: 14, tile: 36, chip: 9, name: 17, desc: 0 },
+    corner: { x: 1000, y: 0, d: 700 }, grid: 32,
+  },
+  facebook: {
+    copy: { x: 136, y: 24, w: 548, logo: 20, gap: 13, size: 22, lines: 2, center: true },
+    cards: { left: 136, top: 138, w: 172, h: 148, gap: 16, pad: 15, radius: 15, tile: 36, chip: 9.5, name: 18, desc: 11.5, text: 'short' },
+    corner: { x: 760, y: 0, d: 800 }, grid: 34,
+  },
+  youtube: {
+    copy: { x: 530, y: 600, logo: 42, gap: 32, size: 56, lines: 3 },
+    cards: { right: 520, top: 568, w: 262, h: 300, gap: 20, pad: 28, radius: 26, tile: 68, chip: 14, name: 32, desc: 18, text: 'line' },
+    corner: { x: 2100, y: 420, d: 1600 }, grid: 64,
+  },
+};
+
+boot((key) => {
+  const l = L[key];
+  const c = l.copy;
+  const k = l.cards;
+
+  const card = (p) => `<div class="card" style="width:${k.w}px;height:${k.h}px;padding:${k.pad}px;border-radius:${k.radius}px">
+      <div class="top">${tile(p.key, k.tile, 'ring-light')}${chip(p.status, k.chip)}</div>
+      <div style="margin-top:${k.tile * 0.42}px">
+        <p class="name" style="font-size:${k.name}px">${p.name}</p>
+        ${k.desc ? `<p class="desc" style="font-size:${k.desc}px;margin-top:${k.desc * 0.5}px">${p[k.text]}</p>` : ''}
+      </div>
+    </div>`;
+
+  const pos = k.left !== undefined ? `left:${k.left}px;` : `right:${k.right}px;`;
+
+  return `
+    <div class="field"></div>
+    <div class="grid-lines" style="background-size:${l.grid}px ${l.grid}px"></div>
+    <div class="corner" style="left:${l.corner.x}px;top:${l.corner.y}px;width:${l.corner.d}px;height:${l.corner.d}px"></div>
+    <div class="copy ${c.center ? 'center' : ''}" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}">
+      ${logo(c.logo)}<div style="margin-top:${c.gap}px">${tagline(c.size, { lines: c.lines })}</div>
+    </div>
+    <div class="cards" style="${pos}top:${k.top}px;gap:${k.gap}px">${PRODUCTS.map(card).join('')}</div>`;
+});
+</script>
+</body>
+</html>

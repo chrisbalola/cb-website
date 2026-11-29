@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigisha banners · A Sunrise</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  .copy { position: absolute; color: #fff; }
+  .copy .tagline { margin-top: var(--gap); }
+  .copy.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .stage { position: absolute; overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-end; }
+  .col { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+  .label { display: flex; align-items: center; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+  .label small { color: var(--on-navy-soft); font-weight: 400; }
+</style>
+</head>
+<body>
+<script src="assets/shared.js"></script>
+<script>
+/* One layout per platform. Numbers are CSS pixels on that artboard. */
+const L = {
+  x: {
+    copy: { x: 90, y: 92, logo: 32, gap: 26, size: 48, lines: 3 },
+    stage: { right: 60, bottom: 0, w: 820, h: 500, gap: 44 },
+    horizon: { cx: 1080, top: 438, w: 2400, h: 1200 },
+    glow: { cx: 1060, cy: 330, d: 1200 },
+    zoom: { talatala: 0.78, meneja: 0.56, styleddoc: 0.6 },
+    lift: 62, phoneCut: 150, colH: 214, label: { tile: 24, font: 16, gap: 10, below: 16 },
+  },
+  linkedin: {
+    copy: { x: 214, y: 34, logo: 22, gap: 16, size: 25, lines: 2 },
+    stage: { right: 36, bottom: 0, w: 440, h: 191, gap: 22 },
+    horizon: { cx: 830, top: 160, w: 1500, h: 800 },
+    glow: { cx: 860, cy: 120, d: 640 },
+    zoom: { talatala: 0.42, meneja: 0.3, styleddoc: 0.32 },
+    lift: 24, phoneCut: 52, colH: 128, label: { tile: 15, font: 11, gap: 6, below: 8 },
+  },
+  facebook: {
+    copy: { x: 136, y: 26, w: 548, logo: 20, gap: 14, size: 23, lines: 2, center: true },
+    stage: { left: 136, bottom: 0, w: 548, h: 312, gap: 30, center: true },
+    horizon: { cx: 410, top: 272, w: 1300, h: 700 },
+    glow: { cx: 410, cy: 200, d: 700 },
+    zoom: { talatala: 0.46, meneja: 0.33, styleddoc: 0.35 },
+    lift: 36, phoneCut: 60, colH: 150, label: { tile: 16, font: 12, gap: 6, below: 9 },
+  },
+  youtube: {
+    copy: { x: 530, y: 590, logo: 42, gap: 32, size: 56, lines: 3 },
+    stage: { right: 2560 - 2040, bottom: 1440 - 931, w: 900, h: 423, gap: 50 },
+    horizon: { cx: 1660, top: 931, w: 3600, h: 1800 },
+    glow: { cx: 1620, cy: 760, d: 1500 },
+    zoom: { talatala: 0.74, meneja: 0.56, styleddoc: 0.58 },
+    lift: 40, phoneCut: 120, colH: 250, label: { tile: 30, font: 20, gap: 12, below: 18 },
+  },
+};
+
+boot((key, spec) => {
+  const l = L[key];
+  const c = l.copy;
+  const s = l.stage;
+
+  const col = (p) => {
+    const z = l.zoom[p.key];
+    const isPhone = p.key === 'meneja';
+    const lab = `<div class="label" style="gap:${l.label.gap}px;font-size:${l.label.font}px;margin-bottom:${l.label.below}px">${tile(p.key, l.label.tile)}${p.name}${p.status === 'soon' ? ` <small>· soon</small>` : ''}</div>`;
+    return `<div class="col" style="height:${l.colH + (isPhone ? l.phoneCut : -l.lift)}px;margin-bottom:${isPhone ? -l.phoneCut : l.lift}px">${lab}<div style="zoom:${z}">${DRAW[p.key](false)}</div></div>`;
+  };
+  const order = [PRODUCTS[1], PRODUCTS[0], PRODUCTS[2]];
+
+  const stagePos = s.center
+    ? `left:${s.left}px;width:${s.w}px;justify-content:center;`
+    : `right:${s.right}px;width:${s.w}px;`;
+
+  return `
+    <div class="sky"></div><div class="stars"></div>
+    <div class="glow" style="left:${l.glow.cx}px;top:${l.glow.cy}px;width:${l.glow.d}px;height:${l.glow.d}px"></div>
+    <div class="horizon" style="left:${l.horizon.cx}px;top:${l.horizon.top}px;width:${l.horizon.w}px;height:${l.horizon.h}px"></div>
+    <div class="copy ${c.center ? 'center' : ''}" style="left:${c.x}px;top:${c.y}px;${c.w ? `width:${c.w}px;` : ''}--gap:${c.gap}px">
+      ${logo(c.logo)}${tagline(c.size, { lines: c.lines })}
+    </div>
+    <div class="stage" style="${stagePos}bottom:${s.bottom}px;height:${s.h}px;gap:${s.gap}px">${order.map(col).join('')}</div>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigisha banners · C Orbit</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  .copy { position: absolute; color: #fff; }
+  .rings { position: absolute; inset: 0; z-index: -1; }
+  .sun { position: absolute; transform: translate(-50%, -50%); display: block; }
+  .planet { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+  .planet .tile { box-shadow: 0 0 0 6px rgba(10,30,54,.85), 0 16px 34px -10px rgba(0,0,0,.6); }
+  .planet .name { position: absolute; top: 100%; white-space: nowrap; font-family: 'Outfit', sans-serif; font-weight: 500; color: #fff; letter-spacing: -0.01em; }
+  .planet .name small { color: var(--on-navy-soft); font-weight: 400; }
+</style>
+</head>
+<body>
+<script src="assets/shared.js"></script>
+<script>
+/* Each product sits on its own ring around the Emigisha sun. angle in degrees, 0 = right, 90 = down. */
+const L = {
+  x: {
+    copy: { x: 90, y: 100, logo: 32, gap: 26, size: 46, lines: 3 },
+    sys: { cx: 1085, cy: 250, rx: [165, 265, 365], k: 0.37, sun: 120, tile: 62, font: 15, glow: 900 },
+  },
+  linkedin: {
+    copy: { x: 214, y: 32, logo: 22, gap: 16, size: 24, lines: 2 },
+    sys: { cx: 885, cy: 92, rx: [88, 148, 205], k: 0.31, sun: 54, tile: 32, font: 10.5, glow: 420 },
+  },
+  facebook: {
+    copy: { x: 140, y: 72, logo: 20, gap: 16, size: 25, lines: 3 },
+    sys: { cx: 560, cy: 158, rx: [62, 100, 140], k: 0.4, sun: 54, tile: 34, font: 11, glow: 420 },
+  },
+  youtube: {
+    copy: { x: 530, y: 600, logo: 42, gap: 32, size: 56, lines: 3 },
+    sys: { cx: 1640, cy: 715, rx: [180, 290, 400], k: 0.37, sun: 140, tile: 86, font: 20, glow: 1200 },
+  },
+};
+const ANGLES = { meneja: 205, talatala: 28, styleddoc: 302 };
+const RING = { meneja: 0, talatala: 1, styleddoc: 2 };
+
+boot((key, spec) => {
+  const l = L[key];
+  const c = l.copy;
+  const s = l.sys;
+
+  const rings = s.rx.map((rx, i) => `<ellipse cx="${s.cx}" cy="${s.cy}" rx="${rx}" ry="${rx * s.k}" fill="none"
+      stroke="rgba(242,179,61,${0.5 - i * 0.1})" stroke-width="${key === 'youtube' ? 1.5 : 1}" ${i === 2 ? `stroke-dasharray="2 ${key === 'linkedin' ? 5 : 7}"` : ''}/>`).join('');
+
+  const planets = PRODUCTS.map((p) => {
+    const rx = s.rx[RING[p.key]];
+    const a = (ANGLES[p.key] * Math.PI) / 180;
+    const x = s.cx + rx * Math.cos(a);
+    const y = s.cy + rx * s.k * Math.sin(a);
+    return `<div class="planet" style="left:${x}px;top:${y}px">${tile(p.key, s.tile)}
+      <span class="name" style="font-size:${s.font}px;margin-top:${s.font * 0.7}px">${p.name}${p.status === 'soon' ? ' <small>· soon</small>' : ''}</span></div>`;
+  }).join('');
+
+  return `
+    <div class="sky"></div><div class="stars"></div>
+    <div class="glow" style="left:${s.cx}px;top:${s.cy}px;width:${s.glow}px;height:${s.glow}px"></div>
+    <svg class="rings" width="${spec.w}" height="${spec.h}">${rings}</svg>
+    <img class="sun" src="assets/emigisha-symbol-reverse.svg" alt="" style="left:${s.cx}px;top:${s.cy}px;width:${s.sun}px">
+    ${planets}
+    <div class="copy" style="left:${c.x}px;top:${c.y}px">
+      ${logo(c.logo)}<div style="margin-top:${c.gap}px">${tagline(c.size, { lines: c.lines })}</div>
+    </div>`;
+});
+</script>
+</body>
+</html>
