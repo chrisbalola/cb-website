@@ -2,13 +2,14 @@ import { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/shared/presentation/utils/shadcn';
 
-const cardClassName =
-  'relative flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-2xl px-[1.875rem] py-7 lg:aspect-[7/4.6] lg:min-h-0';
+const cardClassName = 'relative flex min-h-64 flex-col justify-between gap-8 overflow-hidden rounded-2xl px-[1.875rem] py-7';
 
-const raisedClassName = 'shadow-[0_1px_2px_rgba(60,40,20,0.08),0_22px_50px_-16px_rgba(60,40,20,0.3)]';
+/** In dark the shadow cannot separate a dark card from the felt, so a faint light edge does */
+const raisedClassName =
+  'shadow-[0_1px_2px_rgba(60,40,20,0.08),0_22px_50px_-16px_rgba(60,40,20,0.3)] dark:shadow-[0_0_0_1px_rgba(255,236,210,0.09),0_24px_50px_-18px_rgba(0,0,0,0.65)]';
 
 const linkedClassName =
-  'transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 hover:-rotate-[0.5deg] hover:shadow-[0_1px_2px_rgba(60,40,20,0.08),0_34px_64px_-18px_rgba(60,40,20,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+  'transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 hover:-rotate-[0.5deg] hover:shadow-[0_1px_2px_rgba(60,40,20,0.08),0_34px_64px_-18px_rgba(60,40,20,0.38)] dark:hover:shadow-[0_0_0_1px_rgba(255,236,210,0.14),0_34px_64px_-18px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 const dashedClassName = 'border-[1.5px] border-dashed border-paper-line text-paper-muted';
 

@@ -55,14 +55,14 @@ The accent stays **identical in both light and dark modes**, ensuring consistent
 
 ### Paper
 
-The home page sits on a warm paper surface instead of `--background`. Each venture card keeps its own brand colours on top of it; only the neutral cards use `--paper-card`.
+The home page sits on a warm paper surface instead of `--background` (the `.paper-surface` class). In light it is flat paper. In dark it is a felt desk mat: an olive-brown radial gradient, lighter behind the cards and darker at the edges, with a fine grain texture (`public/textures/grain.svg`) at 14% opacity over it. Each venture card keeps its own brand colours on top; in dark, cards get a faint light edge because shadows do not show on the felt. Only the neutral cards use `--paper-card`.
 
-| Token           | Light                   | Approximate Hex | Dark                  | Approximate Hex | Role                                            |
-| --------------- | ----------------------- | --------------- | --------------------- | --------------- | ----------------------------------------------- |
-| `--paper`       | `oklch(0.925 0.014 80)` | `#ECE6DC`       | `oklch(0.2 0.008 70)` | `#1A1714`       | Home page background                            |
-| `--paper-card`  | `oklch(0.995 0.004 85)` | `#FFFDF9`       | `oklch(0.25 0.01 70)` | `#24201B`       | Neutral cards (PrettyCV)                        |
-| `--paper-line`  | `oklch(0.75 0.025 80)`  | `#B9AE9C`       | `oklch(0.45 0.02 75)` | `#5E574C`       | Dashed outlines of ventures still forming       |
-| `--paper-muted` | `oklch(0.45 0.02 75)`   | `#5E574C`       | `oklch(0.76 0.02 80)` | `#BDB3A4`       | Secondary text on paper (passes 4.5:1 contrast) |
+| Token           | Light                   | Approximate Hex | Dark                         | Approximate Hex | Role                                            |
+| --------------- | ----------------------- | --------------- | ---------------------------- | --------------- | ----------------------------------------------- |
+| `--paper`       | `oklch(0.925 0.014 80)` | `#ECE6DC`       | `oklch(0.284 0.014 96)`      | `#2C2A22`       | Home page background                            |
+| `--paper-card`  | `oklch(0.995 0.004 85)` | `#FFFDF9`       | `oklch(0.276 0.016 59)`      | `#2E2620`       | Neutral cards (PrettyCV)                        |
+| `--paper-line`  | `oklch(0.75 0.025 80)`  | `#B9AE9C`       | `oklch(0.93 0.03 75 / 0.24)` | 24% warm white  | Dashed outlines of ventures still forming       |
+| `--paper-muted` | `oklch(0.45 0.02 75)`   | `#5E574C`       | `oklch(0.771 0.024 78)`      | `#BDB3A4`       | Secondary text on paper (passes 4.5:1 contrast) |
 
 ---
 
