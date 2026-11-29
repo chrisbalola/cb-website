@@ -15,7 +15,15 @@ open apps/chrisbalola/docs/proposals/website/08-log-photo.html
 
 Each mockup has a theme toggle in a corner. Mockups need internet access for the Manrope font.
 
-## Decision (5 Nov 2026)
+## Decision (29 Nov 2026)
+
+Build the Deck, replacing the Letter. The page is a short header (portrait, name, one line, links) and two rows of calling-card tiles: Products (Meneja, Talatala, StyledDoc, PrettyCV) and Companies (Emigisha, LLC, plus an agribusiness and a real estate company shown as dashed "Forming" cards). Each card wears its venture's own colours and icon, on a warm paper surface with a charcoal variant in dark mode.
+
+Why: the products and companies are the most important part of the site, and the Letter and the Calling Card concept did not put them first. The mockup is the board "13. The Deck, with all products" on the design canvas that held the second round of concepts (Golden Hour, The Sun, The Tree, The Index, Amber Field, The Split, Calling Card, The Shelf, Card Tree, The Deck, Lineage, On the Table).
+
+Product facts (names, descriptions, status, links, icons) follow `apps/emigisha`. A new product or company is one entry in `features/home/presentation/pages/home/ventures.ts` and its translations.
+
+## Earlier decision (5 Nov 2026, superseded)
 
 Build A2, the Letter with photo (`05-letter-photo.html`), colour treatment.
 
