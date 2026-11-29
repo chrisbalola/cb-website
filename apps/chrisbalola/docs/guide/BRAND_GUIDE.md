@@ -53,6 +53,17 @@ The accent stays **identical in both light and dark modes**, ensuring consistent
 | **`--accent`**       | **`oklch(0.82 0.165 75)`** | **`#FFAA2B`**           | **Brand accent (unchanged)** |
 | `--border`           | `oklch(1 0 0 / 10%)`       | `rgba(255,255,255,0.1)` | Borders, dividers            |
 
+### Paper
+
+The home page sits on a warm paper surface instead of `--background`. Each venture card keeps its own brand colours on top of it; only the neutral cards use `--paper-card`.
+
+| Token           | Light                   | Approximate Hex | Dark                  | Approximate Hex | Role                                            |
+| --------------- | ----------------------- | --------------- | --------------------- | --------------- | ----------------------------------------------- |
+| `--paper`       | `oklch(0.925 0.014 80)` | `#ECE6DC`       | `oklch(0.2 0.008 70)` | `#1A1714`       | Home page background                            |
+| `--paper-card`  | `oklch(0.995 0.004 85)` | `#FFFDF9`       | `oklch(0.25 0.01 70)` | `#24201B`       | Neutral cards (Meneja, PrettyCV)                |
+| `--paper-line`  | `oklch(0.75 0.025 80)`  | `#B9AE9C`       | `oklch(0.45 0.02 75)` | `#5E574C`       | Dashed outlines of ventures still forming       |
+| `--paper-muted` | `oklch(0.45 0.02 75)`   | `#5E574C`       | `oklch(0.76 0.02 80)` | `#BDB3A4`       | Secondary text on paper (passes 4.5:1 contrast) |
+
 ---
 
 ## Typography
