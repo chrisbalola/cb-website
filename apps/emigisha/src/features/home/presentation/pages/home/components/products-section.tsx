@@ -27,7 +27,9 @@ function ProductRow({ product }: { product: Product }) {
             <ArrowRight aria-hidden className="size-[18px] transition-transform duration-300 group-hover:translate-x-1" />
           </span>
         ) : (
-          <span className="inline-flex rounded-full border border-border px-3 py-1 text-sm font-medium text-muted-foreground">{t('status.building')}</span>
+          <span className="inline-flex rounded-full border border-border px-3 py-1 text-sm font-medium text-muted-foreground">
+            {t('status.building')}
+          </span>
         )}
       </span>
     </>
