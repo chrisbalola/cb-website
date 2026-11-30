@@ -17,7 +17,7 @@ export type Product = {
   href?: string;
 };
 
-/** The first product is shown as the large tile */
+/** Shown as rows, in this order */
 export const products: Product[] = [
   { key: 'meneja', status: 'live', icon: menejaIcon, href: clientConfig.links.meneja },
   { key: 'talatala', status: 'live', icon: talatalaIcon, href: clientConfig.links.talatala },

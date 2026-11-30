@@ -12,7 +12,6 @@
     "title": "Three apps. One standard.",
     "intro": "Each product has its own name, its own site and its own users. Emigisha is the company behind them.",
     "status": {
-      "live": "Live",
       "building": "Coming soon"
     },
     "items": {
@@ -29,17 +28,7 @@
         "description": "Turn plain documents into well-designed PDFs."
       }
     },
-    "menejaScreen": {
-      "period": "This month",
-      "balance": "48,250",
-      "currency": "KES",
-      "sales": "Shop sales",
-      "salesAmount": "+12,400",
-      "stock": "Stock",
-      "stockAmount": "−6,800",
-      "rent": "Rent",
-      "rentAmount": "−15,000"
-    }
+    "visit": "Visit site"
   },
   "principles": {
     "eyebrow": "Principles",

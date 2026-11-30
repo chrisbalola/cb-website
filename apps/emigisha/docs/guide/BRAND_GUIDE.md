@@ -33,12 +33,11 @@ Tokens live in `src/app/globals.css`.
 | `--on-navy-soft`     | `#A9B8CA` | `#A9B8CA` | Secondary text on navy                              |
 | `--navy-line`        | `#1F4167` | `#1F4167` | Hairlines and outlines on navy                      |
 | `--background`       | `#F5F7FA` | `#0E1013` | Page                                                |
-| `--card`             | `#FFFFFF` | `#17191D` | Product tiles                                       |
-| `--muted`            | `#F2F5F8` | `#202328` | Chips, the plain page in the StyledDoc drawing      |
+| `--card`             | `#FFFFFF` | `#17191D` | Cards                                               |
+| `--muted`            | `#F2F5F8` | `#202328` | Chips                                               |
 | `--foreground`       | `#0E2A47` | `#F2F4F7` | Text                                                |
 | `--muted-foreground` | `#4D6079` | `#9BA3AE` | Secondary text                                      |
 | `--border`           | `#DCE3EC` | `#2A2E34` | Hairlines                                           |
-| `--live`             | `#FBE7BD` | `#3A3122` | Background of the "Live" chip                       |
 
 - The hero, the principles band and the footer stay navy in both themes. Dark mode turns the light sections neutral charcoal, never blue, so the navy blocks keep their contrast.
 - Gold is never body text on a light background. It is fine for large headline words on navy.
@@ -54,7 +53,7 @@ Both are loaded with `next/font` in `src/app/layout.tsx`.
 ## Layout
 
 - Hero: a night sky, centred. The symbol (the sun drops into the bowl on load), the eyebrow, the headline with "gives back." in gold, the lede and two buttons, over a soft gold glow and a faint gold horizon arc.
-- Products: a bento grid. The first product is the large tile with a drawing of its app; the others sit beside it. A gold tile underneath lists what "built for everyone" means.
+- Products: quiet rows split by hairlines, chosen 30 Nov 2026 (option D on the products canvas). Each row has the app icon, the name, one line of description and "Visit site", or a "Coming soon" chip. No drawings: the app icons carry the colour.
 - Principles: a navy band with three numbered principles.
 - About: the title on the left; the story, the meaning of the name and the founder on the right.
 - Footer: the contact email set very large on deep navy, the other addresses, and the legal line and links.
@@ -62,6 +61,6 @@ Both are loaded with `next/font` in `src/app/layout.tsx`.
 
 ## Motion
 
-- On load: the sun settles into the bowl, then the eyebrow, headline, lede and buttons fade up in turn. The glow in the hero breathes slowly. The bars in Meneja's chart grow.
-- Hover: tiles lift by 4px, buttons by 1px.
+- On load: the sun settles into the bowl, then the eyebrow, headline, lede and buttons fade up in turn. The glow in the hero breathes slowly.
+- Hover: the arrow in a product row moves 4px right, buttons lift by 1px.
 - Everything stops under `prefers-reduced-motion`.

@@ -1,66 +1,44 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/shared/presentation/utils/shadcn';
 import { containerClassName, eyebrowClassName, focusRingClassName, sectionTitleClassName } from '@/shared/presentation/utils/class-names';
 import { Product, products } from '../products';
-import { ProductArt } from './product-art';
-import { ProductArtStage } from './product-art-stage';
 
-const tileClassName =
-  'relative flex flex-col overflow-hidden rounded-[26px] border bg-card p-6 text-left shadow-[0_1px_2px_rgba(14,42,71,0.06),0_12px_32px_-12px_rgba(14,42,71,0.18)] min-[860px]:rounded-[32px] min-[860px]:p-7';
+/** Icon and name share the first line on phones; from 860px each part gets its own column */
+const rowClassName =
+  'grid grid-cols-[48px_1fr] items-center gap-x-4 gap-y-3 border-t border-border px-2 py-7 min-[860px]:grid-cols-[64px_260px_minmax(0,1fr)_auto] min-[860px]:gap-x-7';
 
-function StatusChip({ status }: { status: Product['status'] }) {
-  const t = useTranslations('home.products.status');
-  const isLive = status === 'live';
-
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-[0.45rem] rounded-full px-[0.7rem] py-[0.3rem] text-[0.8125rem] font-medium whitespace-nowrap',
-        isLive ? 'bg-live text-foreground' : 'bg-muted text-muted-foreground'
-      )}
-    >
-      <span aria-hidden className={cn('size-[7px] rounded-full border-[1.5px]', isLive ? 'border-accent bg-accent' : 'border-current')} />
-      {t(status)}
-    </span>
-  );
-}
-
-function ProductTile({ product, featured }: { product: Product; featured: boolean }) {
-  const t = useTranslations('home.products.items');
-  const className = cn(
-    tileClassName,
-    featured && 'bg-linear-to-b from-card to-muted min-[640px]:col-span-2 min-[860px]:col-span-7 min-[860px]:row-span-2',
-    !featured && 'min-[860px]:col-span-5'
-  );
+function ProductRow({ product }: { product: Product }) {
+  const t = useTranslations('home.products');
+  const isLive = product.status === 'live';
 
   const content = (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Image src={product.icon} alt="" width={44} height={44} className="size-11 shrink-0 rounded-xl ring-1 ring-border" />
-          <h3 className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.035em]">{t(`${product.key}.name`)}</h3>
-        </div>
-        <StatusChip status={product.status} />
-      </div>
-      <p className="mt-2 max-w-[26rem] text-muted-foreground">{t(`${product.key}.description`)}</p>
-      <ProductArtStage>
-        <ProductArt productKey={product.key} />
-      </ProductArtStage>
+      <Image src={product.icon} alt="" width={64} height={64} className="size-12 rounded-xl min-[860px]:size-16 min-[860px]:rounded-2xl" />
+      <h3 className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.04em] min-[860px]:text-[2.25rem]">
+        {t(`items.${product.key}.name`)}
+      </h3>
+      <p className="col-span-2 max-w-[28rem] text-muted-foreground min-[860px]:col-span-1">{t(`items.${product.key}.description`)}</p>
+      <span className="col-span-2 min-[860px]:col-span-1 min-[860px]:justify-self-end">
+        {isLive ? (
+          <span className="inline-flex items-center gap-2 text-[0.9375rem] font-semibold">
+            {t('visit')}
+            <ArrowRight aria-hidden className="size-[18px] transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        ) : (
+          <span className="inline-flex rounded-full border border-border px-3 py-1 text-sm font-medium text-muted-foreground">{t('status.building')}</span>
+        )}
+      </span>
     </>
   );
 
   if (!product.href) {
-    return <div className={className}>{content}</div>;
+    return <div className={rowClassName}>{content}</div>;
   }
 
   return (
-    <a
-      href={product.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(className, 'transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1', focusRingClassName)}
-    >
+    <a href={product.href} target="_blank" rel="noopener noreferrer" className={cn(rowClassName, 'group', focusRingClassName)}>
       {content}
     </a>
   );
@@ -72,16 +50,14 @@ export function ProductsSection() {
   return (
     <section id="products" className="scroll-mt-4 py-[clamp(5rem,10vw,8rem)]">
       <div className={containerClassName}>
-        <div className="mb-12 grid items-end gap-8 min-[640px]:grid-cols-2">
-          <div>
-            <p className={cn(eyebrowClassName, 'text-muted-foreground')}>{t('eyebrow')}</p>
-            <h2 className={cn(sectionTitleClassName, 'mt-4')}>{t('title')}</h2>
-          </div>
-          <p className="max-w-[30rem] text-muted-foreground min-[640px]:justify-self-end">{t('intro')}</p>
+        <div className="mb-12 flex flex-col gap-4">
+          <p className={cn(eyebrowClassName, 'text-muted-foreground')}>{t('eyebrow')}</p>
+          <h2 className={sectionTitleClassName}>{t('title')}</h2>
+          <p className="max-w-[35rem] text-muted-foreground">{t('intro')}</p>
         </div>
-        <div className="grid gap-4 min-[640px]:grid-cols-2 min-[860px]:grid-cols-12 min-[860px]:grid-rows-[repeat(2,minmax(300px,auto))]">
-          {products.map((product, index) => (
-            <ProductTile key={product.key} product={product} featured={index === 0} />
+        <div className="flex flex-col border-b border-border">
+          {products.map((product) => (
+            <ProductRow key={product.key} product={product} />
           ))}
         </div>
       </div>
